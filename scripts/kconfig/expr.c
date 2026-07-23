@@ -348,11 +348,12 @@ struct expr *expr_trans_bool(struct expr *e)
 		e->right.expr = expr_trans_bool(e->right.expr);
 		break;
 	case E_UNEQUAL:
-		// FOO!=n -> FOO
-		if (e->left.sym->type == S_TRISTATE) {
-			if (e->right.sym == &symbol_no) {
-				e->type = E_SYMBOL;
-				e->right.sym = NULL;
+		if (e->left.sym) {
+			if (e->left.sym->type == S_TRISTATE) {
+				if (e->right.sym == &symbol_no) {
+					e->type = E_SYMBOL;
+					e->right.sym = NULL;
+				}
 			}
 		}
 		break;
@@ -621,7 +622,7 @@ struct expr *expr_transform(struct expr *e)
 
 	switch (e->type) {
 	case E_EQUAL:
-		if (e->left.sym->type != S_BOOLEAN)
+		if (!e->left.sym || e->left.sym->type != S_BOOLEAN)
 			break;
 		if (e->right.sym == &symbol_no) {
 			e->type = E_NOT;
@@ -643,7 +644,7 @@ struct expr *expr_transform(struct expr *e)
 		}
 		break;
 	case E_UNEQUAL:
-		if (e->left.sym->type != S_BOOLEAN)
+		if (!e->left.sym || e->left.sym->type != S_BOOLEAN)
 			break;
 		if (e->right.sym == &symbol_no) {
 			e->type = E_SYMBOL;
@@ -934,6 +935,8 @@ tristate expr_calc_value(struct expr *e)
 
 	switch (e->type) {
 	case E_SYMBOL:
+		if (!e->left.sym)
+			return yes;
 		sym_calc_value(e->left.sym);
 		return e->left.sym->curr.tri;
 	case E_AND:
@@ -953,6 +956,8 @@ tristate expr_calc_value(struct expr *e)
 	case E_LEQ:
 	case E_LTH:
 	case E_UNEQUAL:
+		if (!e->left.sym || !e->right.sym)
+			return no;
 		break;
 	default:
 		printf("expr_calc_value: %d?\n", e->type);

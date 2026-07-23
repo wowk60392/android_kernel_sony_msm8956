@@ -1190,12 +1190,18 @@ static struct symbol *sym_check_expr_deps(struct expr *e)
 	case E_LEQ:
 	case E_LTH:
 	case E_UNEQUAL:
-		sym = sym_check_deps(e->left.sym);
-		if (sym)
-			return sym;
-		return sym_check_deps(e->right.sym);
+		if (e->left.sym) {
+			sym = sym_check_deps(e->left.sym);
+			if (sym)
+				return sym;
+		}
+		if (e->right.sym)
+			return sym_check_deps(e->right.sym);
+		return NULL;
 	case E_SYMBOL:
-		return sym_check_deps(e->left.sym);
+		if (e->left.sym)
+			return sym_check_deps(e->left.sym);
+		return NULL;
 	default:
 		break;
 	}
@@ -1248,6 +1254,8 @@ static struct symbol *sym_check_choice_deps(struct symbol *choice)
 	dep_stack_insert(&stack, choice);
 
 	prop = sym_get_choice_prop(choice);
+	if (!prop)
+		goto out;
 	expr_list_for_each_sym(prop->expr, e, sym)
 		sym->flags |= (SYMBOL_CHECK | SYMBOL_CHECKED);
 
@@ -1280,6 +1288,8 @@ struct symbol *sym_check_deps(struct symbol *sym)
 	struct symbol *sym2;
 	struct property *prop;
 
+	if (!sym)
+		return NULL;
 	if (sym->flags & SYMBOL_CHECK) {
 		sym_check_print_recursive(sym);
 		return sym;
@@ -1293,6 +1303,10 @@ struct symbol *sym_check_deps(struct symbol *sym)
 		/* for choice groups start the check with main choice symbol */
 		dep_stack_insert(&stack, sym);
 		prop = sym_get_choice_prop(sym);
+		if (!prop) {
+			dep_stack_remove();
+			return NULL;
+		}
 		sym2 = sym_check_deps(prop_get_symbol(prop));
 		dep_stack_remove();
 	} else if (sym_is_choice(sym)) {
