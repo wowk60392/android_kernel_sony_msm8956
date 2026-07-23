@@ -280,7 +280,7 @@ void msm_ipc_router_set_ws_allowed(bool flag);
 
 #else
 
-struct msm_ipc_port *msm_ipc_router_create_port(
+static inline struct msm_ipc_port *msm_ipc_router_create_port(
 	void (*notify)(unsigned int event, void *oob_data,
 		       size_t oob_data_len, void *priv),
 	void *priv)
@@ -294,7 +294,7 @@ static inline int msm_ipc_router_bind_control_port(
 	return -ENODEV;
 }
 
-int msm_ipc_router_lookup_server_name(struct msm_ipc_port_name *srv_name,
+static inline int msm_ipc_router_lookup_server_name(struct msm_ipc_port_name *srv_name,
 				      struct msm_ipc_server_info *srv_info,
 				      int num_entries_in_array,
 				      uint32_t lookup_mask)
@@ -302,19 +302,19 @@ int msm_ipc_router_lookup_server_name(struct msm_ipc_port_name *srv_name,
 	return -ENODEV;
 }
 
-int msm_ipc_router_send_msg(struct msm_ipc_port *src,
+static inline int msm_ipc_router_send_msg(struct msm_ipc_port *src,
 			    struct msm_ipc_addr *dest,
 			    void *data, unsigned int data_len)
 {
 	return -ENODEV;
 }
 
-int msm_ipc_router_get_curr_pkt_size(struct msm_ipc_port *port_ptr)
+static inline int msm_ipc_router_get_curr_pkt_size(struct msm_ipc_port *port_ptr)
 {
 	return -ENODEV;
 }
 
-int msm_ipc_router_read_msg(struct msm_ipc_port *port_ptr,
+static inline int msm_ipc_router_read_msg(struct msm_ipc_port *port_ptr,
 			    struct msm_ipc_addr *src,
 			    unsigned char **data,
 			    unsigned int *len)
@@ -322,7 +322,7 @@ int msm_ipc_router_read_msg(struct msm_ipc_port *port_ptr,
 	return -ENODEV;
 }
 
-int msm_ipc_router_close_port(struct msm_ipc_port *port_ptr)
+static inline int msm_ipc_router_close_port(struct msm_ipc_port *port_ptr)
 {
 	return -ENODEV;
 }
@@ -340,17 +340,17 @@ static inline int msm_ipc_router_unregister_server(
 	return -ENODEV;
 }
 
-int register_ipcrtr_af_init_notifier(struct notifier_block *nb)
+static inline int register_ipcrtr_af_init_notifier(struct notifier_block *nb)
 {
 	return -ENODEV;
 }
 
-int unregister_ipcrtr_af_init_notifier(struct notifier_block *nb)
+static inline int unregister_ipcrtr_af_init_notifier(struct notifier_block *nb)
 {
 	return -ENODEV;
 }
 
-void msm_ipc_router_set_ws_allowed(bool flag) { }
+static inline void msm_ipc_router_set_ws_allowed(bool flag) { }
 
 #endif
 
