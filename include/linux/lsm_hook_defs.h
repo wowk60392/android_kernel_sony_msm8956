@@ -14,9 +14,6 @@
  * Copyright (C) 2020 Google LLC.
  */
 
-struct perf_event;
-struct perf_event_attr;
-
 /*
  * The macro LSM_HOOK is used to define the data structures required by the
  * the LSM framework using the pattern:

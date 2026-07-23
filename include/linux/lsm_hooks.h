@@ -24,6 +24,9 @@
 #ifndef __LINUX_LSM_HOOKS_H
 #define __LINUX_LSM_HOOKS_H
 
+struct perf_event;
+struct perf_event_attr;
+
 #include <linux/security.h>
 #include <linux/init.h>
 #include <linux/rculist.h>
