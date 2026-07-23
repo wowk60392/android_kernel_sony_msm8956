@@ -258,8 +258,9 @@ struct bpf_local_storage;
   *	@sk_napi_id: id of the last napi context to receive data for sk
   *	@sk_ll_usec: usecs to busypoll when there is no data
   *	@sk_allocation: allocation mode
-  *	@sk_pacing_rate: Pacing rate (if supported by transport/packet scheduler)
-  *	@sk_max_pacing_rate: Maximum pacing rate (%SO_MAX_PACING_RATE)
+ *	@sk_pacing_rate: Pacing rate (if supported by transport/packet scheduler)
+ *	@sk_pacing_status: Pacing status (requested, handled by sch_fq)
+ *	@sk_max_pacing_rate: Maximum pacing rate (%SO_MAX_PACING_RATE)
   *	@sk_sndbuf: size of send buffer in bytes
   *	@__sk_flags_offset: empty field used to determine location of bitfield
   *	@sk_padding: unused element for alignment
@@ -320,8 +321,14 @@ struct bpf_local_storage;
   *	@sk_rcu: used during RCU grace period
   *	@sk_clockid: clockid used by time-based scheduling (SO_TXTIME)
   *	@sk_txtime_deadline_mode: set deadline mode for SO_TXTIME
-  *	@sk_txtime_unused: unused txtime flags
-  */
+   *	@sk_txtime_unused: unused txtime flags
+   */
+enum sk_pacing {
+	SK_PACING_NONE		= 0,
+	SK_PACING_NEEDED	= 1,
+	SK_PACING_FQ		= 2,
+};
+
 struct sock {
 	/*
 	 * Now struct inet_timewait_sock also uses sock_common, so please just
@@ -420,6 +427,7 @@ struct sock {
 	int			sk_wmem_queued;
 	gfp_t			sk_allocation;
 	u32			sk_pacing_rate; /* bytes per second */
+	u32			sk_pacing_status; /* see enum sk_pacing */
 	u32			sk_max_pacing_rate;
 	netdev_features_t	sk_route_caps;
 	netdev_features_t	sk_route_nocaps;
