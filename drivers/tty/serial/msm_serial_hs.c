@@ -73,6 +73,10 @@
 
 #ifdef CONFIG_BT_MSM_SLEEP
 #include <net/bluetooth/bluesleep.h>
+#else
+static inline void bluesleep_outgoing_data(void) {}
+static inline void bluesleep_tx_allow_sleep(void) {}
+#endif
 #endif
 
 #include "msm_serial_hs_hwreg.h"
