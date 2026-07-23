@@ -315,6 +315,8 @@ struct tcp_sock {
 	u32	sacked_out;	/* SACK'd packets			*/
 	u32	fackets_out;	/* FACK'd packets			*/
 
+	struct hrtimer	pacing_timer;
+
 	/* from STCP, retrans queue hinting */
 	struct sk_buff* lost_skb_hint;
 	struct sk_buff *retransmit_skb_hint;
@@ -412,14 +414,12 @@ struct tcp_sock {
 };
 
 enum tsq_flags {
-	TSQ_THROTTLED,
-	TSQ_QUEUED,
-	TCP_TSQ_DEFERRED,	   /* tcp_tasklet_func() found socket was owned */
-	TCP_WRITE_TIMER_DEFERRED,  /* tcp_write_timer() found socket was owned */
-	TCP_DELACK_TIMER_DEFERRED, /* tcp_delack_timer() found socket was owned */
-	TCP_MTU_REDUCED_DEFERRED,  /* tcp_v{4|6}_err() could not call
-				    * tcp_v{4|6}_mtu_reduced()
-				    */
+	TSQF_THROTTLED			= (1UL << TSQ_THROTTLED),
+	TSQF_QUEUED			= (1UL << TSQ_QUEUED),
+	TCPF_TSQ_DEFERRED		= (1UL << TCP_TSQ_DEFERRED),
+	TCPF_WRITE_TIMER_DEFERRED	= (1UL << TCP_WRITE_TIMER_DEFERRED),
+	TCPF_DELACK_TIMER_DEFERRED	= (1UL << TCP_DELACK_TIMER_DEFERRED),
+	TCPF_MTU_REDUCED_DEFERRED	= (1UL << TCP_MTU_REDUCED_DEFERRED),
 };
 
 static inline struct tcp_sock *tcp_sk(const struct sock *sk)

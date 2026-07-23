@@ -1265,6 +1265,11 @@ static inline bool tcp_is_cwnd_limited(const struct sock *sk)
  * so make sure the timer we arm now is at least 200ms in the future,
  * regardless of current icsk_rto value (as it could be ~2ms)
  */
+static inline bool tcp_needs_internal_pacing(const struct sock *sk)
+{
+	return smp_load_acquire(&sk->sk_pacing_status) == SK_PACING_NEEDED;
+}
+
 static inline unsigned long tcp_probe0_base(const struct sock *sk)
 {
 	return max_t(unsigned long, inet_csk(sk)->icsk_rto, TCP_RTO_MIN);
