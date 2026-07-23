@@ -413,6 +413,15 @@ struct tcp_sock {
 	struct saved_syn *saved_syn;
 };
 
+enum tsq_enum {
+	TSQ_THROTTLED,
+	TSQ_QUEUED,
+	TCP_TSQ_DEFERRED,
+	TCP_WRITE_TIMER_DEFERRED,
+	TCP_DELACK_TIMER_DEFERRED,
+	TCP_MTU_REDUCED_DEFERRED,
+};
+
 enum tsq_flags {
 	TSQF_THROTTLED			= (1UL << TSQ_THROTTLED),
 	TSQF_QUEUED			= (1UL << TSQ_QUEUED),
