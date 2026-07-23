@@ -142,6 +142,10 @@ do {									\
 
 #include <asm-generic/barrier.h>
 
+#ifndef barrier_nospec
+#define barrier_nospec() do { } while (0)
+#endif
+
 #endif	/* __ASSEMBLY__ */
 
 #endif	/* __ASM_BARRIER_H */

@@ -33,6 +33,10 @@
 #define __nocfi		__attribute__((no_sanitize("cfi")))
 #endif
 
+#ifndef __annotate_jump_table
+#define __annotate_jump_table
+#endif
+
 /* all clang versions usable with the kernel support KASAN ABI version 5 */
 #define KASAN_ABI_VERSION 5
 
