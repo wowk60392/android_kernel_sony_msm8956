@@ -435,6 +435,7 @@ struct sock {
 	unsigned int		sk_gso_max_size;
 	int			sk_rcvlowat;
 	u8			sk_pacing_shift;
+	unsigned long		sk_tsq_flags;
 	u16			sk_type;
 	u16			sk_protocol;
 	u16			sk_gso_max_segs;
